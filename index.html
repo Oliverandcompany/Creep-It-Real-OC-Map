@@ -1,0 +1,61 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2575.6">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 11.0px 'Helvetica Neue'; color: #000000}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 11.0px 'Helvetica Neue'; color: #000000; min-height: 12.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;title&gt;Event Map&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>body, html { margin:0; padding:0; height:100%; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>#map { position:relative; width:100%; height:100%; background:url(’25 CreepItReal Map.jpg’) no-repeat top left; background-size:cover; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>#dot { position:absolute; width:20px; height:20px; background:red; border-radius:50%; transform:translate(-50%, -50%); }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div id="map"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="dot"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// Replace these with your map corners</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const topLeft = { lat: 33_43_10.84, lon: 117_54_41.31 };</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const bottomRight = { lat: 33_43_19.70, lon: 117_54_33.83 };</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>const mapDiv = document.getElementById('map');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const dot = document.getElementById('dot');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function updateDot(position) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const lat = position.coords.latitude;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const lon = position.coords.longitude;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>// Convert GPS to pixel positions</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const x = ((lon - topLeft.lon) / (bottomRight.lon - topLeft.lon)) * mapDiv.offsetWidth;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const y = ((topLeft.lat - lat) / (topLeft.lat - bottomRight.lat)) * mapDiv.offsetHeight;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>dot.style.left = x + 'px';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>dot.style.top = y + 'px';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (navigator.geolocation) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>navigator.geolocation.watchPosition(updateDot, (err) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>alert('GPS not available: ' + err.message);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>});</p>
+<p class="p1"><span class="Apple-converted-space">    </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>alert('Geolocation not supported.');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
